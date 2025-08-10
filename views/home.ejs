@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>hello</h1>
+    <% if (locals.id) { %>
+     <p>URL:http://localhost:8001/url/<%=id %></p>
+    <% } %>
+    <form method="post" action="/url">
+        <label>
+            Enter your URL :
+            <input
+             type="text"
+             placeholder="https://www.example.com"
+             name="url"
+             >
+             <button type="submit">Generate</button>
+        </label>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>SR</th>
+                <th>shortId</th>
+                <th>RedirectUrl</th>
+                <th>TotalClicks</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (locals.url) { %>
+                <% url.forEach((url,i) => { %>
+                    <tr>
+
+                        <td><%= i+1 %></td>
+                        <td><%= url.shortId %></td>
+                        <td><%= url.redirectURL %></td>
+                        <td><%= url.visitHistory.length %></td>
+                    </tr>
+                <% }) %>
+                <% } %>
+        </tbody>
+    </table>
+</body>
+</html>
